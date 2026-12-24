@@ -56,6 +56,12 @@ Independent longitudinal conveyors attain the same order as the converse, even t
 
 These statements concern all physical qubits at the same time. Mean energy density, a clean logical subsystem and partial-register cooling are weaker objectives with different attainable behavior. The graph lower bound remains valid beyond paths and slabs, but a matching upper on every graph is not claimed.
 
+## Trading contact area for time
+
+On a square of side $`L`$, the distances to a corner add the horizontal and vertical offsets. Their total is $`L^2(L-1)`$, twice the distance sum for an entire edge. Thus the [grid theorem](grid_cooling.md#one-corner-versus-a-full-face) gives the same accuracy order for either layout. The resources differ. A full edge can sweep each column at once. One corner must first erase the initial register through a single site and then use local compression to limit reheating. At fixed small error the two constructions use order $`L`$ and order $`L^2`$ rounds, respectively.
+
+This distinction matters for a deadline. The distance law optimizes accuracy over all allowed durations. It gives no guarantee that the same error will be attainable within a prescribed shorter time.
+
 ## Short paths can still share a bottleneck
 
 When bulk qubits have no mutual couplings, [contact throughput](contact_throughput.md) becomes exactly solvable. A star with $`m`$ data leaves and one reset contact has distance sum $`M=m`$, but each leaf's last contact gate occupies a different round. Its optimal terminal ages are $`1,2,\ldots,m`$, with sum $`m(m+1)/2`$. The resulting error has scale $`\min\{1,pm^2\}`$, despite the graph diameter being only two.

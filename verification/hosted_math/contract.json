@@ -10,14 +10,14 @@
     },
     {
       "path": "README.md",
-      "index": 4,
+      "index": 13,
       "source_sha256": "8d4df0b2cfc681f81e977cb459f75712819ba747b00de21d0d008c14bdeaae2e",
       "expected_text": "\n  \n    \n      \n        \n          \n            \n              \n                1\n                −\n                (\n                1\n                −\n                p\n                \n                  )\n                  M\n                \n              \n              2\n            \n            ≤\n            \n              ϵ\n              ∗\n            \n            ≤\n            min\n            {\n            1\n            ,\n            p\n            M\n            }\n            .\n          \n        \n      \n    \n  \n",
       "required_text": []
     },
     {
       "path": "README.md",
-      "index": 11,
+      "index": 24,
       "source_sha256": "b796bdf50ba29ca216162ec3dafe22539e8684e6b0f274f63961a7ee8a0416c2",
       "expected_text": "\n  m\n  <\n  n\n",
       "required_text": []
@@ -598,24 +598,92 @@
     },
     {
       "path": "science/model.md",
-      "index": 38,
+      "index": 40,
       "source_sha256": "6c35cccc5579f4d1cf69943895146e512ad9e495005a03db9a3e47a467c49554",
       "expected_text": "\n  0\n  <\n  ϵ\n  <\n  1\n  \n    /\n  \n  2\n",
       "required_text": []
     },
     {
       "path": "science/model.md",
-      "index": 39,
+      "index": 41,
       "source_sha256": "a8860c0954f57ffa1e00bfe3943932d7ce63f9d507133cd03918c95d9ebacbd1",
       "expected_text": "\n  0\n  <\n  p\n  <\n  1\n",
       "required_text": []
     },
     {
       "path": "science/model.md",
-      "index": 40,
+      "index": 42,
       "source_sha256": "0b01e7c7bcab0a631f81a94d10fe008e842e19c3052b1f40752626fc9cfcb1e3",
       "expected_text": "\n  M\n  (\n  G\n  ,\n  S\n  )\n  ≤\n  \n    \n      ln\n      ⁡\n      (\n      1\n      −\n      2\n      ϵ\n      )\n    \n    \n      ln\n      ⁡\n      (\n      1\n      −\n      p\n      )\n    \n  \n  .\n",
       "required_text": []
+    },
+    {
+      "path": "README.md",
+      "index": 4,
+      "source_sha256": "9d276b0ea8574fc3c407fc4e85f0933f27a5904d4f0324be905037a73d74197e",
+      "required_text": [
+        "Θ",
+        "min",
+        "pM"
+      ]
+    },
+    {
+      "path": "science/grid_cooling.md",
+      "index": 7,
+      "source_sha256": "9d276b0ea8574fc3c407fc4e85f0933f27a5904d4f0324be905037a73d74197e",
+      "required_text": [
+        "Θ",
+        "min",
+        "pM"
+      ]
+    },
+    {
+      "path": "science/model.md",
+      "index": 30,
+      "source_sha256": "7134732bbd9ec6db483ad8fe9301cb5869ae7dacffed7a7e3714318359d5f724",
+      "required_text": [
+        "Θ",
+        "min",
+        "pM"
+      ]
+    },
+    {
+      "path": "science/grid_cooling.md",
+      "index": 52,
+      "source_sha256": "5ade02942ab43ee851e880963a0d6ccb74632f942b06c37f6a71f830196e9341",
+      "required_text": [
+        "μ",
+        "log",
+        "R"
+      ]
+    },
+    {
+      "path": "science/grid_cooling.md",
+      "index": 123,
+      "source_sha256": "f9d2cd1009c1cd8703405aa55bea16d14188106abe0709d984743fec93a62c24",
+      "required_text": [
+        "dist",
+        "nR",
+        "36"
+      ]
+    },
+    {
+      "path": "science/grid_cooling.md",
+      "index": 128,
+      "source_sha256": "3c0d1fe1e13b6e62810996105cdf95b44656f97d17f1b7eb9691ce4b1d0fb82c",
+      "required_text": [
+        "Θ",
+        "N",
+        "s"
+      ]
+    },
+    {
+      "path": "learning/WATROUS_BRIDGE.md",
+      "index": 158,
+      "source_sha256": "1958bcc320d06324fec8f45966f70edaa9815e24437d891056fad4b8bf1029a0",
+      "required_text": [
+        "9/50"
+      ]
     }
   ]
 }

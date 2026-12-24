@@ -1,14 +1,26 @@
 # Quantum Cooling Geometry
 
-**How accurately can an entire noisy quantum register be initialized when entropy can leave only through selected reset contacts?** Distance sets a limit for every controller, and shared contacts introduce contention. When the bulk can interact, reversible compression can reduce how much information must pass through a contact to be erased.
+**How accurately can an entire noisy register be initialized through a few cold contacts?** On a filled rectangular grid of fixed dimension, add up the distances from each qubit to the nearest contact. This sum determines the best achievable error up to dimension-dependent constants, for every placement of the contacts.
 
-For a path with reset set $`S`$, independent depolarization $`p`$ per round, and
+With nonempty contact set $`S`$ and independent depolarization $`p`$ per site per round, write
 
 ```math
 M=\sum_v\mathrm{dist}(v,S),
 ```
 
-the optimal complete initialization error satisfies
+so the [grid theorem](science/grid_cooling.md) gives
+
+```math
+\boxed{\epsilon_*=\Theta_d(\min\{1,pM\}).}
+```
+
+The error is half the diamond distance to pure-zero replacement. Every physical qubit must be clean at the same time, including removal of correlations with an arbitrary reference.
+
+**One cold corner matches a full cold face in accuracy order** on a cube with $`N=L^d`$ sites. At $`p=c/N^2`$ with fixed $`c\gt0`$ and $`d\ge2`$, the best SWAP-only schedule at that corner has limiting error $`1-e^{-c/4}`$. Local reversible compression reduces the error to order $`L/N`$ using the same qubits. The corner construction takes order $`N`$ rounds. A face can use parallel conveyors in order $`L`$ rounds.
+
+[Proof and circuit](science/grid_cooling.md) · [Worked example](learning/WATROUS_BRIDGE.md#one-corner-or-a-full-edge) · [All results](science/README.md) · [Reproduce the checks](verification/README.md)
+
+On a path the graph converse and a SWAP conveyor give explicit bounds
 
 ```math
 \boxed{\displaystyle
@@ -16,7 +28,7 @@ the optimal complete initialization error satisfies
 \le\epsilon_*\le\min\{1,pM\}.}
 ```
 
-The lower bound permits arbitrary prescribed local entangling gates and contact CPTP maps. A periodic SWAP/reset conveyor attains the same order with no extra qubits. Error is half the diamond distance from pure-zero replacement, so the guarantee includes arbitrary reference-entangled inputs and every physical output qubit.
+The lower bound permits arbitrary prescribed local entangling gates and contact CPTP maps.
 
 ![Two paths with the same number of reset contacts: alternating contacts give distance sum 8, while clustering the contacts on one half gives distance sum 36.](figures/contact-layouts.svg)
 
@@ -27,13 +39,22 @@ The figure uses 16 qubits and 8 contacts. The [general comparison](science/inter
 | Geometry | Distance sum or optimal error scale | Scientific account |
 |---|---|---|
 | Any finite connected graph with nonempty contacts | Exact lower bound $`[1-(1-p)^M]/2`$ | [Causal converse](science/converse.md) |
+| Any fixed contact set on a filled rectangular grid | $`\Theta_d(\min\{1,pM\})`$ | [Local compression and partition](science/grid_cooling.md) |
+| Best placement of $`s`$ contacts on a cube of $`N`$ sites | Distance sum of order $`(N-s)(N/s)^{1/d}`$ | [Placement law](science/grid_cooling.md#how-many-contacts-to-install) |
 | Any fixed contact placement on a chain | $`\epsilon_*=\Theta(\min\{1,pM\})`$ when $`M>0`$ | [Matching path construction](science/geometry.md#every-fixed-contact-placement-on-a-path) |
 | One endpoint contact on an $`n`$-qubit chain, $`n\ge2`$ | $`\Theta(\min\{1,pn^2\})`$ | [Exact conveyor channel](science/geometry.md#a-one-contact-path-conveyor) |
 | Best placement of $`m\lt n`$ contacts on a chain | $`\Theta(\min\{1,pn(n-m)/m\})`$; exact minimum distance sum also given | [Contact placement](science/geometry.md#optimally-placed-contacts-on-a-path) |
 | Slab of thickness $`L\ge2`$ and $`N`$ qubits, one full cold face | $`\Theta(\min\{1,pN(L-1)\})`$ | [Slab construction](science/geometry.md#rectangular-slabs-with-one-full-cold-face) |
 | Every site is a contact | Exact zero error after a final parallel reset | [Output convention](science/model.md#register-contacts-and-round-convention) |
 
-The constants in the order statements are absolute. The [exact throughput theorem](science/contact_throughput.md) below covers a further architecture class; a matching routing theorem for arbitrary graphs is not supplied.
+Grid constants can depend on dimension. Missing edges can change the law, as the [shared-contact star](science/contact_throughput.md) illustrates.
+
+## Run the grid controller
+
+1. Bisect a longest side whenever both halves contain a reset site. In each terminal box, choose one contact. A singleton only needs a final reset.
+2. Sweep the box along a path that visits each site once. This erases the input, including its reference correlations. Noise during the sweep can leave many excitations.
+3. [Compress errors in parallel subboxes](science/grid_cooling.md#a-hierarchy-of-local-compressions). Gather the prescribed code wires on a short path through the contact and sweep that path. Repeat in progressively larger subboxes. Each transfer erases the code and leaves fresh, independent errors that the next stage can handle.
+4. Start shorter box schedules later so they finish together. The controller uses predetermined nearest-neighbor layers, no extra wires and at most linear depth in register size. Its asymptotic constants can be large.
 
 ## Run the path conveyor
 
@@ -84,7 +105,7 @@ At the common output time, some recent noise events are too far from a contact f
 
 ## Read and reproduce
 
-Start with the [scientific overview](science/README.md) and [exact model](science/model.md), then read the [converse](science/converse.md), [constructions](science/geometry.md), and [physical consequences](science/interpretation.md). [Noise and scope](science/noise_and_scope.md) gives the mixed-unitary extension and target-preserving counterexamples. The [LLM reading guide](llms.txt) maps questions to authoritative files.
+Start with the [scientific overview](science/README.md) and [exact model](science/model.md), then read the [converse](science/converse.md), [grid proof](science/grid_cooling.md), [path constructions](science/geometry.md), and [physical consequences](science/interpretation.md). [Noise and scope](science/noise_and_scope.md) gives the mixed-unitary extension and target-preserving counterexamples. The [LLM reading guide](llms.txt) maps questions to authoritative files.
 
 For a guided conceptual route, use the [Watrous 2018 source bridge and worked three-qubit example](learning/WATROUS_BRIDGE.md), then the [30-milestone map](learning/MILESTONES.md). The [learning entrypoint](learning/README.md) connects the prerequisites to the scientific proofs.
 
@@ -96,6 +117,7 @@ python verification/verify.py
 python verification/geometry_checks.py
 python verification/contact_throughput_checks.py
 python verification/check_single_contact.py
+python verification/check_grid.py
 python verification/make_figure.py
 ```
 

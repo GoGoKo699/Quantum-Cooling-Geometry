@@ -2,7 +2,7 @@
 
 This is a common understanding map for the scientific project. Its single educational anchor is John Watrous, *The Theory of Quantum Information* (2018), used through the [Watrous bridge](WATROUS_BRIDGE.md). The [scientific overview](../science/README.md) and the linked proof pages remain authoritative.
 
-The allocation is **12 background/preliminary milestones and 18 narrative/innovation milestones**. The background builds from one qubit to the complete physical-register reset task. The narrative first develops the terminal-event converse and the path/slab transport constructions. It then explains why a contact can be a bottleneck even when every bulk site is only one edge away, and derives the exact contact-throughput optimum and its attaining assignment/SWAP schedule. The last three milestones show how reversible in-register compression changes the optimal accuracy when the bulk can interact through the same reset gateway.
+The allocation is **12 background/preliminary milestones and 18 narrative/innovation milestones**. The background builds from one qubit to the complete physical-register reset task. The narrative first develops the terminal-event converse and the path/slab transport constructions. It then explains why a contact can be a bottleneck even when every bulk site is only one edge away, and derives the exact contact-throughput optimum and its attaining assignment/SWAP schedule. The final milestones use a single gateway to introduce reversible compression, then show how the same principle can handle sparse reset contacts in any filled rectangular grid.
 
 ## Background and preliminaries — M01 to M12
 
@@ -230,9 +230,9 @@ The allocation is **12 background/preliminary milestones and 18 narrative/innova
 
 **Understanding target.** For a slab of thickness $`L`$ and cross-section containing $`A`$ sites, derive $`M=AL(L-1)/2`$ with one whole face reset. Explain why synchronized independent column conveyors provide a matching order construction.
 
-**Dependencies and story role.** M10, M16, and M18; this identifies the proved higher-dimensional geometry.
+**Dependencies and story role.** M10, M16 and M18. This gives a benchmark for higher-dimensional cooling.
 
-**Conceptual connection.** A full cooled face supplies one contact per column; it does not establish an arbitrary-graph or sparse-boundary upper bound.
+**Conceptual connection.** A full cooled face supplies one contact per column. Compare the distance sum for a single cold corner and identify why the column construction needs a replacement.
 
 **Sources.** [Rectangular slabs](../science/geometry.md#rectangular-slabs-with-one-full-cold-face) and [full-face interpretation](../science/interpretation.md#cooling-from-a-full-face).
 
@@ -332,38 +332,38 @@ The allocation is **12 background/preliminary milestones and 18 narrative/innova
 
 **Sources.** [Throughput law and examples](../science/contact_throughput.md) and the [worked assignment bridge](WATROUS_BRIDGE.md#from-a-layout-to-the-optimal-assignment).
 
-### M28 — One gateway makes even short routes queue
+### M28 — Compress the errors before using a shared gateway
 
-**Central question.** What changes when the bulk can interact but still has only one edge to reset?
+**Central question.** How can bulk interactions reduce the traffic across one reset edge?
 
-**Understanding target.** On a one-gateway clique, follow the physical carriers through two successive contact SWAPs. Explain why surviving departures must be separated by at least one round, and construct the schedule with ages $`1,3,\ldots,2m-1`$. Then count the number of bulk sites outside the future reset cone during the last logarithmic number of gate layers.
+**Understanding target.** Derive the odd departure ages on the one-gateway clique and the logarithmic lower bound on how long the reset cone needs to reach a macroscopic fraction of the bulk. Encode the vacuum and four single errors in three bits. Explain how two paid compression passes beat the routing benchmark at $`p=c/m^2`$.
 
-**Dependencies and story role.** M10, M14–M16, and M22–M25; this gives the benchmark for routing and an independent lower bound for all controllers.
+**Dependencies and story role.** M10, M14–M17 and M22–M25 establish the causal and carrier arguments used in this comparison.
 
-**Conceptual connection.** The actual matching circuit limits how fast a reset cone grows, even when the graph itself supplies short paths.
+**Conceptual connection.** A reversible circuit can concentrate the uncertainty left by a sweep. Its code must reach the contact and every borrowed wire must return to the physical output.
 
-**Sources.** [Single-contact benchmark and cone proof](../science/single_contact_compression.md), [noise and scope](../science/noise_and_scope.md), and [physical interpretation](../science/interpretation.md).
+**Sources.** [Four-bit example](WATROUS_BRIDGE.md#compress-sparse-errors-before-routing) and [gateway benchmark, lower bound and compressor](../science/single_contact_compression.md).
 
-### M29 — Compress the errors, then clean up after transport
+### M29 — Recover independent errors after a noisy transfer
 
-**Central question.** How can interaction in the bulk reduce the number of carriers that must reach the contact?
+**Central question.** What lets a single contact serve increasingly large subboxes of a grid?
 
-**Understanding target.** Map vacuum and single errors in the four-qubit example to three code bits. Explain how the larger circuit computes and then clears the error locations in parallel. Follow the two cleanup passes, including noise during the first transfer, and identify which events are counted by the proof’s error bound.
+**Understanding target.** Trace the six-site transfer in the bridge, including the idle wires. Explain why discarding all code carriers restores a product distribution even when their labels were correlated. Relate the block sizes, routed compression depth and code count to the next block's mean error count.
 
-**Dependencies and story role.** M04–M08, M17, and M28; this turns the routing benchmark into a controller comparison.
+**Dependencies and story role.** M06, M17–M19 and M28 connect the path conveyor to a sequence of local compression circuits.
 
-**Conceptual connection.** A reset discards the compressed code at the contact. Inside the bulk the circuit is reversible, uses its own physical qubits as workspace, and returns them to the output.
+**Conceptual connection.** A long transfer can contain many faults. The next compressor can work if its own input regions are sufficiently sparse. This is why the controller changes the partition between stages.
 
-**Sources.** [Four-qubit example](WATROUS_BRIDGE.md#compress-sparse-errors-before-routing), [two-pass compressor](../science/single_contact_compression.md), [related work](../references/RELATED_WORK.md), and [verification guide](../verification/README.md).
+**Sources.** [Worked transfer](WATROUS_BRIDGE.md#one-corner-or-a-full-edge), [stage analysis](../science/grid_cooling.md#a-hierarchy-of-local-compressions), [workspace](../science/grid_cooling.md#a-compressor-without-external-workspace) and [finite checks](../verification/README.md#cooling-a-grid).
 
 ### M30 — Choose the right cooling law for the architecture
 
-**Central question.** How should a proposed register and reset layout be assessed from end to end?
+**Central question.** When does the distance sum predict the cost of simultaneous initialization?
 
-**Understanding target.** State the task and noise timing. For the path, slab, independent bulk, and one-gateway clique, identify the applicable converse and controller and report their resource costs. On the clique, explain how at $`p=c/m^2`$ a constant routing error and a vanishing optimal error can occur on the same graph.
+**Understanding target.** Explain the empty-half argument for arbitrary contact sets and how to finish the boxes together. Compare a corner and a full face in both error and duration. Derive the role of $`N-s`$ near complete coverage. Contrast the grid result with the star and the one-gateway clique, giving the applicable control and noise regimes for each.
 
-**Dependencies and story role.** M12 and M13–M29; this connects geometric distance, contact contention, and in-register reversible compression.
+**Dependencies and story role.** M12–M29 bring together the common error metric, universal obstruction, contact contention and reversible compression.
 
-**Conceptual connection.** Circuit depth and waiting time enter the same output error. State where the weak-noise theorem ends and distinguish its analytical scaling from the finite schedule and channel checks.
+**Conceptual connection.** Identify which bounds hold for all controllers, which describe SWAPs alone and which costs are only asymptotic. Explain how the output convention and every retained physical wire enter the answer.
 
-**Sources.** [Scientific overview](../science/README.md), [geometry](../science/geometry.md), [exact contact throughput](../science/contact_throughput.md), [single-contact compression](../science/single_contact_compression.md), and the [Watrous bridge](WATROUS_BRIDGE.md).
+**Sources.** [Layout proof and placement](../science/grid_cooling.md#from-one-contact-to-any-layout), [physical interpretation](../science/interpretation.md), [contact throughput](../science/contact_throughput.md), [gateway](../science/single_contact_compression.md) and [noise assumptions](../science/noise_and_scope.md).

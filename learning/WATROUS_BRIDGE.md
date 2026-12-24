@@ -172,7 +172,7 @@ For depth at least the cover radius $`\max_v d_v`$, this is $`M(G,S)=\sum_vd_v`$
 
 On a path, conveyors in nearest-contact cells establish the matching upper $`\epsilon_*\le\min\{1,pM\}`$. Thus, for $`M>0`$, the optimum has order $`\min\{1,pM\}`$. For one endpoint contact $`M=n(n-1)/2`$. For a slab of thickness $`L`$ and cross-sectional size $`A`$, cooled from one full face, $`M=AL(L-1)/2`$ and parallel column conveyors also match the order. See [geometry](../science/geometry.md) for the exact formulas and schedules.
 
-At $`pM\ll1`$, the converse is $`pM/2+O((pM)^2)`$. Increasing cooling time cannot remove this final-time error. The largest distance alone does not count all the noise opportunities; the **sum** of distances does. The distance-sum formula by itself is a converse beyond the proved path and full-face slab constructions. The contact-cover result below solves another graph class exactly and shows why the distance sum alone can underestimate its accuracy cost.
+At $`pM\ll1`$, the converse is $`pM/2+O((pM)^2)`$. Increasing cooling time cannot remove this final-time error. The largest distance alone does not count all the noise opportunities; the **sum** of distances does. The [grid theorem](../science/grid_cooling.md) establishes the matching error order for every nonempty contact set on a filled rectangular grid of fixed dimension. The contact-cover result below solves another graph class exactly and shows why the distance sum alone can underestimate its accuracy cost.
 
 ## When short routes share one contact
 
@@ -312,6 +312,30 @@ The first bit records whether there is an error, and the next two record its pos
 Any encoded information still has to leave through the reset contact. After the first compression, the proof tracks every retained carrier during this transfer. Those carriers start clean and their noise occurs at independent spacetime locations. A final compression concentrates their new errors and erases the new record. This is why the gates–noise–reset order and the second pass matter.
 
 The [full construction](../science/single_contact_compression.md) implements the encoding with disjoint one- and two-qubit gate layers, borrows workspace within the bulk, and counts all the noise that acts while the controller is running. The same Watrous channel tools certify the output as a replacement channel, so its state error also bounds its error on inputs carrying an arbitrary reference.
+
+## One corner or a full edge
+
+Take a four-by-four square. With the left edge cold, each of four rows contributes $`0+1+2+3=6`$ to the distance sum, for 24 in total. With only the upper left corner cold, each site has to cover the vertical offset too. That adds another 24. The distance sum doubles, even though the number of contacts falls from four to one. On a larger square the same factor of two holds.
+
+The edge can reset one qubit per row in parallel. A single corner has to reuse its contact. The first sweep removes all original information and leaves a product of warm qubits. We can then compress sparse errors in small boxes, route their labels to one short path and reset only that path. The qubits outside the path keep heating. Why does the next pass still have independent errors to work with?
+
+**Follow six sites.** Number a path from 0 through 5, with a reset at 1. Suppose only sites 3 and 4 may hold ones after an ideal compression. Their values may be correlated. Apply the four adjacent SWAPs in this order, leaving the contact inactive during these steps.
+
+```math
+(2,3),\ (1,2),\ (3,4),\ (2,3).
+```
+
+The two code carriers now occupy sites 1 and 2. For four more rounds reset site 1 after every noise layer and SWAP sites 1 and 2 only in the first and third of those rounds. Both code carriers have now been discarded.
+
+| Final sites | Source of surviving qubit | Number of noise layers since zero |
+|---|---|---|
+| 1 | Final reset | 0 |
+| 2 | Reset at the end of the second drain round | 2 |
+| 0, 3, 4, 5 | Zero before the four routing SWAPs | 8 each |
+
+At $`p=1/5`$ the chance of a one at site 2 is $`[1-(4/5)^2]/2=9/50`$. A site in the last row of the table has probability $`[1-(4/5)^8]/2`$. Each surviving qubit follows a separate trajectory. The independent local channels along those trajectories act on initial zeros, so the final distribution is a product for every incoming code label. This is the channel composition and replacement principle from Watrous Chapters 2–3 applied to a specific circuit.
+
+The [grid proof](../science/grid_cooling.md) increases the subbox size as the transfer time drops. For irregular contacts it splits a box only if each half contains a contact. Once a half has none, a whole region of sites is far from every reset, and the distance sum can pay for cooling that box through a single site. The corner and edge thus have the same error order even though the edge construction finishes sooner. The asymptotic bounds do not predict the best circuit on this four-by-four example.
 
 ## Conditions that remain part of the explanation
 
