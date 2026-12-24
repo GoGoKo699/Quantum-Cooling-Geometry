@@ -8,6 +8,7 @@ Authoritative routes:
 - science/model.md — discrete gates–noise–contacts model, reference-sensitive half-diamond error, exact graph and path statements.
 - science/converse.md — selected late complete-depolarization factorization, event counting, shallow-depth argument and control-uniform graph lower bound.
 - science/geometry.md — exact endpoint conveyor error; arbitrary fixed path contacts; optimal contact placement including dense contacts; rectangular slabs with a full cold face.
+- science/grid_cooling.md — sharp accuracy order for every fixed-dimensional rectangular grid layout, reversible block circuit, noisy drains, contact placement and corner versus face.
 - science/single_contact_compression.md — exact SWAP-only optimum, logarithmic terminal cone bound, and tight weak-noise accuracy using two reversible compression passes through one gateway.
 - science/interpretation.md — one-port size ceiling, spread versus clustered contacts, and dimensional interpretation.
 - science/noise_and_scope.md — mixed-unitary minorization converse, phase-noise counterexamples, physical-output requirement and timing limits.
@@ -20,17 +21,17 @@ Authoritative routes:
 Suggested routes:
 - Story: README.md -> learning/WATROUS_BRIDGE.md worked example -> science/interpretation.md.
 - Study: learning/README.md -> learning/WATROUS_BRIDGE.md -> learning/MILESTONES.md -> the linked authoritative science.
-- Theorem: science/model.md -> science/converse.md -> science/geometry.md -> science/noise_and_scope.md.
-- Reproduction: verification/README.md -> verification/verify.py, verification/geometry_checks.py, verification/contact_throughput_checks.py, and verification/check_single_contact.py.
+- Theorem: science/model.md -> science/converse.md -> science/geometry.md -> science/grid_cooling.md -> science/noise_and_scope.md.
+- Reproduction: verification/README.md -> verification/verify.py, verification/geometry_checks.py, verification/contact_throughput_checks.py, verification/check_single_contact.py and verification/check_grid.py.
 
 Essential distinctions:
 - Every physical qubit remains an output; input-reference decoupling is required.
 - The noise is independent depolarization on all sites every round, including idle sites. Its Bernoulli/Pauli representations are proof devices, not accessible noise flags.
 - Contact operations follow noise, so all-site final reset gives exact zero error.
-- M=sum_v dist(v,S) gives a graph converse, with matching order for all fixed path placements and full-face slabs. No arbitrary-graph upper is claimed.
+- M=sum_v dist(v,S) gives a graph converse, with matching order for every nonempty contact set on filled rectangular grids of fixed dimension. The optimal error is Theta_d(min(1,pM)). A single corner matches a full face in accuracy order on cubes when duration can vary. The mechanism uses repeated spatial compression with paid in-register scratch. No arbitrary-graph upper is claimed.
 - The fixed-placement path optimum is Theta(min(1,pM)) for M>0, with explicit lower and upper constants; exact finite-size optimality is not claimed.
 - Logical-only cooling, sacrificial workspace, bulk measurements, continuous-time bounded-control limits, heat/work costs and quantum advantage are not established.
 
 ## Contact throughput and an optimal schedule
 
-For the exact arbitrary-control optimum when noncontact qubits have no mutual edges, start with science/contact_throughput.md. It proves the product formula, handles untouched vertices and arbitrary references, specifies contact-slot assignment and the attaining SWAP/reset schedule, and derives star and multiple-contact consequences. verification/contact_schedule.py implements the rational-noise planner; verification/contact_throughput_checks.py checks its assignment and channel identities. The general-graph distance converse and path/slab constructions remain separately scoped in science/converse.md and science/geometry.md.
+For the exact arbitrary-control optimum when noncontact qubits have no mutual edges, start with science/contact_throughput.md. It proves the product formula, handles untouched vertices and arbitrary references, specifies contact-slot assignment and the attaining SWAP/reset schedule, and derives star and multiple-contact consequences. verification/contact_schedule.py implements the rational-noise planner; verification/contact_throughput_checks.py checks its assignment and channel identities. The general-graph distance converse and grid construction are proved in science/converse.md and science/grid_cooling.md, respectively.

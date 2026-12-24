@@ -10,6 +10,8 @@ Run from the repository root with Python and NumPy:
 python verification/verify.py
 python verification/geometry_checks.py
 python verification/contact_throughput_checks.py
+python verification/check_single_contact.py
+python verification/check_grid.py
 python verification/make_figure.py
 ```
 
@@ -93,3 +95,17 @@ The finite checks compare the planner with exhaustive tiny assignments, verify l
 Run `python verification/check_single_contact.py` from the repository root. The test uses the Python standard library. It enumerates 2,540 reachable SWAP age states for up to four bulk sites, checks 270,405 sparse microblock inputs and 1,809 lane patterns, and verifies 510 contact-drain schedules. The lane checks exercise empty, singleton, and double-occupation cases, compute–copy–uncompute, disjoint logical gate layers, weighted Toffoli depth, and return of scratch. The drain check tracks carrier identities for arbitrary code site subsets and calculates exact independent bit noise for up to three bulk sites.
 
 The checks validate the finite encoding and carrier identities used in the [single-contact proof](../science/single_contact_compression.md). The proof supplies the reference-uniform claim, the constant-size microblock's gate decomposition, and the arbitrary-size two-pass noise bound.
+
+## Cooling a grid
+
+Run `python verification/check_grid.py` with ordinary Python assertions enabled. The standard-library checks for the [grid theorem](../science/grid_cooling.md) print these totals.
+
+| Check | Expected passes | Independent criterion |
+|---|---:|---|
+| Terminal boxes | 9,979 contact layouts | Enumerate all nonempty contact sets on grids of sizes 3×4, 1×10, 2×2×3, 1×2×4 and 3×3. Test coverage, disjointness and the cost bound against distances to every global contact. |
+| Routing | 1,740 permutations | Exhaust two six-site shapes and add 300 fixed-seed cases. Replay every disjoint SWAP layer and check adjacency, depth and final destinations. |
+| Sparse lists | 4,887 inputs | Check the ordered tree merge and clearing by leaf flags for lane lengths 1, 7, 12 and 10, with weight bounds 2, 3, 8 and 18 respectively. |
+| Corner cycles | 72 meshes | On even row counts 2 through 12 and column counts 2 through 13, check the closed path and the full set of departure ages. |
+| Noisy drain | 256 exact probabilities | For each of the four incoming labels in the [six-site example](../learning/WATROUS_BRIDGE.md#one-corner-or-a-full-edge), propagate the entire 64-entry distribution through literal SWAP, depolarization and reset operations. Compare with the predicted product using rational arithmetic. |
+
+These finite checks cover the logical list transformations and selected schedules. The general workspace and synthesis bounds, the conditional error estimates over all stages and the complete-channel claim rest on the proof.

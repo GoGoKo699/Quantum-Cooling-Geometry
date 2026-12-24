@@ -100,6 +100,16 @@ Consequently, whenever $`M(P_n,S)>0`$,
 
 with absolute constants. If every site is a contact, $`M=0`$ and a final parallel reset initializes the register exactly. A single qubit with its own contact is included in this zero-error case. See [geometry and constructions](geometry.md) for the path theorem, optimal contact placement, and slabs with a fully cooled face. For networks whose noncontact vertices have no mutual edges, the [exact contact-throughput theorem](contact_throughput.md) supplies a sharper optimum and an attaining assignment/SWAP schedule. The graph converse does not by itself give a matching construction on every graph.
 
+## Filled rectangular grids
+
+For any fixed dimension $`d`$, any positive integer side lengths and any nonempty contact placement, the [grid theorem](grid_cooling.md) proves
+
+```math
+\epsilon_*=\Theta_d(\min\{1,pM\}).
+```
+
+The construction compiles local compression and transfer into the permitted layers. During reversible computation and permutation routing the chosen contact uses the identity map. It resets during conveyor rounds. All sites, including contacts and idle wires, continue to experience independent depolarization. Only the constants depend on dimension. At full coverage the exact optimum is zero.
+
 ## Exact optimum when bulk qubits couple only to contacts
 
 Let $`B=V\setminus S`$ have no internal graph edges. Assign every $`v\in B`$ to an adjacent contact $`f(v)\in S`$, and let $`\ell_s=|f^{-1}(s)|`$. Under the same operations and complete-channel criterion,

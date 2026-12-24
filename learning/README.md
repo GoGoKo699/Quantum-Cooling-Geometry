@@ -2,7 +2,7 @@
 
 Start with three qubits on a line and one ideal reset contact. Local gates bring each unknown input to the contact, and noise keeps acting on qubits already reset. The task is to return the entire register clean at the same time. This guide connects the line to the geometric bound, uses a distance-one star to derive exact SWAP optimality, then adds bulk interactions to see how a controller can improve on routing.
 
-The selected educational anchor is **John Watrous, *The Theory of Quantum Information* (Cambridge University Press, 2018)**. The [author's book page](https://jhwatrous.github.io/books-and-courses.html) provides the source; the [source bridge](WATROUS_BRIDGE.md) identifies the relevant portions of Chapters 2–4, translates notation, and supplies the missing local-causality and transport arguments. The book is a foundation for the channel language; the distance law and exact contact-throughput result are developed in this project's science pages.
+The selected educational anchor is **John Watrous, *The Theory of Quantum Information* (Cambridge University Press, 2018)**. The [author's book page](https://jhwatrous.github.io/books-and-courses.html) provides the source; the [source bridge](WATROUS_BRIDGE.md) identifies the relevant portions of Chapters 2–4, translates notation, and supplies the missing local-causality and transport arguments. The book supplies the channel language. This project develops the distance law, its local grid circuit and the exact contact-throughput result.
 
 | Reading goal | Route |
 |---|---|
@@ -15,6 +15,7 @@ The selected educational anchor is **John Watrous, *The Theory of Quantum Inform
 | See why distance-one leaves can overwhelm a single reset contact | [Worked star example](WATROUS_BRIDGE.md#when-short-routes-share-one-contact) |
 | Derive the exact optimum, choose a feasible assignment and compile its SWAP schedule | [Assignment bridge](WATROUS_BRIDGE.md#from-a-layout-to-the-optimal-assignment) → [Contact throughput](../science/contact_throughput.md) |
 | Compare SWAP with reversible compression through the same gateway | [Four-qubit compression example](WATROUS_BRIDGE.md#compress-sparse-errors-before-routing) → [Single-contact compression](../science/single_contact_compression.md) |
+| Follow a noisy code transfer and compare a corner with a full edge | [Worked square and six-site transfer](WATROUS_BRIDGE.md#one-corner-or-a-full-edge) → [Grid theorem](../science/grid_cooling.md) |
 | Understand changes of noise, workspace or output task | [Noise and scope](../science/noise_and_scope.md) |
 | Reproduce the finite calculations | [Verification](../verification/README.md) |
 
